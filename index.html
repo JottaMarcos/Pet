@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PataAmor Pet Shop — Amor que transforma vidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FFF8F0;
+  --warm-white: #FFFCF8;
+  --amber: #F5A623;
+  --amber-dark: #D4891A;
+  --amber-light: #FFD580;
+  --forest: #2D5016;
+  --forest-mid: #3D6B20;
+  --forest-light: #5A8A35;
+  --terra: #C45E2A;
+  --rose-blush: #F2C4A0;
+  --charcoal: #1A1A1A;
+  --mid-gray: #888;
+  --light-gray: #F0EDE8;
+  --gradient-hero: linear-gradient(135deg, #1a3a0a 0%, #2D5016 40%, #3d6b20 70%, #5a8a35 100%);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--amber);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transition: transform 0.35s ease, opacity 0.3s;
+  opacity: 0.5;
+}
+
+/* NOISE TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 24px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(255,252,248,0.95);
+  backdrop-filter: blur(20px);
+  padding: 16px 60px;
+  box-shadow: 0 1px 30px rgba(0,0,0,0.08);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 42px; height: 42px;
+  background: var(--amber);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 15px rgba(245,166,35,0.4);
+  transition: transform 0.3s ease;
+}
+.nav-logo:hover .nav-logo-icon { transform: rotate(-8deg) scale(1.1); }
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--forest);
+  letter-spacing: -0.5px;
+}
+.nav-logo.light .nav-logo-text { color: white; }
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  transition: color 0.3s;
+  letter-spacing: 0.5px;
+}
+nav.scrolled .nav-links a { color: var(--charcoal); }
+.nav-links a:hover { color: var(--amber); }
+.nav-cta {
+  background: var(--amber);
+  color: white !important;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 15px rgba(245,166,35,0.4);
+}
+.nav-cta:hover { background: var(--amber-dark) !important; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,166,35,0.5) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--gradient-hero);
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.hero-bg-circles {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.hero-bg-circles::before {
+  content: '';
+  position: absolute; top: -20%; right: -10%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatOrb 8s ease-in-out infinite;
+}
+.hero-bg-circles::after {
+  content: '';
+  position: absolute; bottom: -30%; left: -5%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(90,138,53,0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatOrb 10s ease-in-out infinite reverse;
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(30px, -20px) scale(1.05); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 60px;
+  max-width: 700px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(245,166,35,0.2);
+  border: 1px solid rgba(245,166,35,0.4);
+  color: var(--amber-light);
+  padding: 8px 20px; border-radius: 50px;
+  font-size: 13px; font-weight: 500;
+  margin-bottom: 32px;
+  animation: fadeInUp 0.8s ease both;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 900;
+  color: white;
+  line-height: 1.0;
+  letter-spacing: -3px;
+  margin-bottom: 28px;
+  animation: fadeInUp 0.8s 0.2s ease both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--amber);
+  display: block;
+}
+.hero-subtitle {
+  font-size: 18px; font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  margin-bottom: 48px;
+  max-width: 480px;
+  animation: fadeInUp 0.8s 0.4s ease both;
+}
+.hero-buttons {
+  display: flex; gap: 16px;
+  animation: fadeInUp 0.8s 0.6s ease both;
+}
+.btn-primary {
+  background: var(--amber);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600; font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(245,166,35,0.4);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-primary:hover { background: var(--amber-dark); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(245,166,35,0.5); }
+.btn-secondary {
+  border: 2px solid rgba(255,255,255,0.4);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 500; font-size: 15px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.05);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.7); transform: translateY(-3px); }
+
+/* Hero image collage */
+.hero-visual {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 50%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 40px 40px 40px 20px;
+  opacity: 0.92;
+}
+.hero-img {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.4s ease;
+}
+.hero-img:hover { transform: scale(1.03); z-index: 2; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; }
+.hero-img:nth-child(1) { grid-row: span 2; border-radius: 24px; }
+.hero-img:nth-child(2) { }
+.hero-img:nth-child(3) { }
+.hero-img:nth-child(4) { grid-column: span 2; }
+
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 60px;
+  color: rgba(255,255,255,0.5);
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px;
+  z-index: 2;
+  animation: fadeIn 1.5s 1s ease both;
+}
+.hero-scroll::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: rgba(255,255,255,0.3);
+}
+
+/* STATS BAR */
+.stats-bar {
+  background: var(--charcoal);
+  padding: 28px 60px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat-item {
+  display: flex; align-items: center; gap: 20px;
+  padding: 0 40px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.stat-item:first-child { padding-left: 0; }
+.stat-item:last-child { border-right: none; }
+.stat-icon { font-size: 28px; }
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 900;
+  color: var(--amber);
+  line-height: 1;
+}
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+/* ABOUT SECTION */
+.about {
+  padding: 120px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.about-label {
+  font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--amber); font-weight: 600;
+  margin-bottom: 20px;
+}
+.about-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--forest);
+  margin-bottom: 24px;
+}
+.about-text {
+  font-size: 16px; line-height: 1.8;
+  color: #666; margin-bottom: 16px;
+}
+.about-features {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; margin-top: 40px;
+}
+.feature-chip {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 500; color: var(--forest);
+}
+.feature-chip::before {
+  content: '✓';
+  width: 24px; height: 24px;
+  background: var(--amber);
+  color: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+
+.about-visual {
+  position: relative;
+}
+.about-main-img {
+  width: 100%; height: 520px;
+  border-radius: 30px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 40px 80px rgba(45,80,22,0.2);
+}
+.about-main-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-accent {
+  position: absolute; bottom: -30px; left: -30px;
+  width: 160px; height: 160px;
+  background: var(--amber);
+  border-radius: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 20px 50px rgba(245,166,35,0.4);
+  color: white; text-align: center;
+  z-index: 2;
+}
+.about-accent-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px; font-weight: 900; line-height: 1;
+}
+.about-accent-text { font-size: 12px; opacity: 0.85; margin-top: 4px; line-height: 1.3; }
+
+/* SERVICES */
+.services {
+  background: var(--forest);
+  padding: 120px 60px;
+  position: relative; overflow: hidden;
+}
+.services::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 70%);
+  border-radius: 50%; pointer-events: none;
+}
+.section-header { text-align: center; margin-bottom: 72px; }
+.section-label {
+  font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--amber); font-weight: 600; margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: -2px; color: white;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1400px; margin: 0 auto;
+}
+.service-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 28px;
+  padding: 40px;
+  transition: all 0.4s ease;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.service-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(245,166,35,0.1), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.service-card:hover { transform: translateY(-8px); border-color: rgba(245,166,35,0.4); }
+.service-card:hover::before { opacity: 1; }
+.service-icon {
+  font-size: 48px; margin-bottom: 24px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.service-card:hover .service-icon { transform: scale(1.15) rotate(-5deg); }
+.service-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700;
+  color: white; margin-bottom: 12px;
+}
+.service-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+.service-price {
+  display: inline-block;
+  margin-top: 24px;
+  background: rgba(245,166,35,0.2);
+  border: 1px solid rgba(245,166,35,0.4);
+  color: var(--amber-light);
+  padding: 6px 18px; border-radius: 50px;
+  font-size: 13px; font-weight: 600;
+}
+
+/* TEAM / PHOTOS SECTION */
+.team {
+  padding: 120px 60px;
+  background: var(--cream);
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+  max-width: 1400px; margin: 0 auto;
+}
+.team-card {
+  border-radius: 24px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.team-card:hover { transform: translateY(-6px); box-shadow: 0 40px 80px rgba(0,0,0,0.15); }
+.team-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.team-card.large { grid-row: span 2; height: 580px; }
+.team-card.medium { height: 280px; }
+.team-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  padding: 30px 24px 24px;
+  color: white;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.team-card:hover .team-overlay { opacity: 1; transform: translateY(0); }
+.team-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+.team-role { font-size: 13px; color: var(--amber-light); margin-top: 4px; }
+
+/* ANIMALS / ADOPTION */
+.animals {
+  padding: 120px 60px;
+  position: relative;
+}
+.animals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1400px; margin: 0 auto;
+}
+.animal-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.animal-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.15); }
+.animal-img { height: 260px; overflow: hidden; position: relative; }
+.animal-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.animal-card:hover .animal-img img { transform: scale(1.08); }
+.animal-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--forest);
+  color: white; font-size: 11px; font-weight: 600;
+  padding: 5px 14px; border-radius: 50px;
+  letter-spacing: 1px;
+}
+.animal-info { padding: 24px; }
+.animal-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--charcoal); }
+.animal-breed { font-size: 13px; color: var(--mid-gray); margin-top: 4px; }
+.animal-meta {
+  display: flex; gap: 12px; margin-top: 16px;
+}
+.animal-tag {
+  background: var(--light-gray);
+  color: var(--forest);
+  padding: 5px 12px; border-radius: 50px;
+  font-size: 12px; font-weight: 500;
+}
+.animal-cta {
+  display: block; margin-top: 20px;
+  background: var(--amber);
+  color: white; text-align: center;
+  padding: 12px; border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600; font-size: 14px;
+  transition: all 0.3s;
+}
+.animal-cta:hover { background: var(--amber-dark); }
+
+/* TESTIMONIALS */
+.testimonials {
+  background: linear-gradient(135deg, #1a3a0a, var(--forest));
+  padding: 120px 60px;
+  position: relative; overflow: hidden;
+}
+.testimonials::after {
+  content: '"';
+  position: absolute; top: -40px; right: 60px;
+  font-family: 'Playfair Display', serif;
+  font-size: 400px; font-weight: 900;
+  color: rgba(245,166,35,0.08); line-height: 1;
+  pointer-events: none;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  max-width: 1400px; margin: 0 auto;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 36px;
+  transition: all 0.4s;
+}
+.testimonial-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+.testimonial-stars { color: var(--amber); font-size: 18px; margin-bottom: 20px; letter-spacing: 3px; }
+.testimonial-text {
+  font-size: 15px; line-height: 1.8;
+  color: rgba(255,255,255,0.85);
+  font-style: italic;
+  margin-bottom: 28px;
+}
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.testimonial-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%; overflow: hidden;
+  border: 2px solid var(--amber);
+}
+.testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.testimonial-name { font-weight: 600; color: white; font-size: 15px; }
+.testimonial-pet { font-size: 13px; color: var(--amber-light); margin-top: 2px; }
+
+/* CTA SECTION */
+.cta-section {
+  padding: 100px 60px;
+  background: var(--cream);
+  text-align: center;
+}
+.cta-inner {
+  max-width: 700px; margin: 0 auto;
+}
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900;
+  color: var(--forest);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.cta-title em { font-style: italic; color: var(--amber); }
+.cta-text { font-size: 17px; color: #666; line-height: 1.7; margin-bottom: 48px; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-forest {
+  background: var(--forest);
+  color: white;
+  padding: 16px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600; font-size: 15px;
+  transition: all 0.3s;
+  box-shadow: 0 8px 30px rgba(45,80,22,0.3);
+}
+.btn-forest:hover { background: var(--forest-light); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(45,80,22,0.4); }
+
+/* FOOTER */
+footer {
+  background: var(--charcoal);
+  padding: 72px 60px 40px;
+  color: rgba(255,255,255,0.6);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.footer-brand { }
+.footer-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; margin-bottom: 20px;
+}
+.footer-logo-icon {
+  width: 40px; height: 40px;
+  background: var(--amber);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.footer-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  color: white;
+}
+.footer-desc { font-size: 14px; line-height: 1.8; max-width: 280px; }
+.footer-social { display: flex; gap: 12px; margin-top: 28px; }
+.social-btn {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; text-decoration: none;
+  transition: all 0.3s;
+}
+.social-btn:hover { background: var(--amber); transform: translateY(-3px); }
+.footer-col h4 {
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: white; font-weight: 600;
+  margin-bottom: 20px;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  text-decoration: none; color: rgba(255,255,255,0.5);
+  font-size: 14px; transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--amber); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 30px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px;
+}
+.footer-bottom-logo { color: var(--amber); font-weight: 600; }
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* FLOATING PAWS */
+.floating-paws {
+  position: fixed; pointer-events: none; z-index: 0;
+  inset: 0; overflow: hidden;
+}
+.paw {
+  position: absolute;
+  font-size: 20px; opacity: 0.04;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  from { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.04; }
+  90% { opacity: 0.04; }
+  to { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+/* WHATSAPP FLOAT */
+.wa-float {
+  position: fixed; bottom: 30px; right: 30px; z-index: 999;
+  width: 60px; height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  text-decoration: none;
+  transition: all 0.3s;
+  animation: pulse-wa 2s ease infinite;
+}
+.wa-float:hover { transform: scale(1.1) translateY(-4px); box-shadow: 0 16px 40px rgba(37,211,102,0.5); }
+@keyframes pulse-wa {
+  0%, 100% { box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 8px 30px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0.1); }
+}
+
+/* SECTION WRAPPER */
+.section-wrap { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Floating Paws BG -->
+<div class="floating-paws" id="paws"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5521999999999" class="wa-float" target="_blank">💬</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🐾</div>
+    <span class="nav-logo-text" style="color:rgb(37, 190, 23)">PataAmor</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#animais">Animais</a></li>
+    <li><a href="#contato" class="nav-cta">Agendar Visita</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🐾 Desde 2008 cuidando com amor</div>
+    <h1 class="hero-title">
+      Onde cada
+      <em>patinha</em>
+      é especial
+    </h1>
+    <p class="hero-subtitle">Cuidado profissional, carinho genuíno e serviços completos para o seu melhor amigo de quatro patas viver com saúde e alegria.</p>
+    <div class="hero-buttons">
+      <a href="#servicos" class="btn-primary">Ver Serviços →</a>
+      <a href="#animais" class="btn-secondary">Animais para Adoção</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8?w=500&q=80" alt="Cão feliz">
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=400&q=80" alt="Gato fofo">
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80" alt="Cachorro banho">
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&q=80" alt="Cachorros brincando">
+    </div>
+  </div>
+
+  <div class="hero-scroll">Scroll para explorar</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-icon">🐶</span>
+    <div>
+      <div class="stat-number">12k+</div>
+      <div class="stat-label">Pets atendidos</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-icon">⭐</span>
+    <div>
+      <div class="stat-number">4.9</div>
+      <div class="stat-label">Avaliação média</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-icon">👨‍⚕️</span>
+    <div>
+      <div class="stat-number">18</div>
+      <div class="stat-label">Especialistas</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-icon">🏆</span>
+    <div>
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Anos de experiência</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="sobre" style="overflow:hidden">
+  <div class="about">
+    <div>
+      <div class="about-label reveal">Nossa história</div>
+      <h2 class="about-title reveal reveal-delay-1">Amor e cuidado em cada detalhe</h2>
+      <p class="about-text reveal reveal-delay-2">Fundada com o propósito de transformar a vida dos animais e de seus tutores, a PataAmor é mais do que um pet shop — somos uma família que cresce junto com a sua.</p>
+      <p class="about-text reveal reveal-delay-2">Nossa equipe é formada por veterinários, tosa artística certificada, comportamentalistas e muito mais. Aqui seu pet recebe tratamento VIP do primeiro ao último segundo.</p>
+      <div class="about-features reveal reveal-delay-3">
+        <div class="feature-chip">Veterinário 24h</div>
+        <div class="feature-chip">Tosa artística</div>
+        <div class="feature-chip">Hotel para pets</div>
+        <div class="feature-chip">Adestramento</div>
+        <div class="feature-chip">Nutrição animal</div>
+        <div class="feature-chip">Vacinação</div>
+      </div>
+    </div>
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="about-main-img">
+        <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&q=80" alt="Veterinária sorrindo com cachorro">
+      </div>
+      <div class="about-accent">
+        <div class="about-accent-num">15</div>
+        <div class="about-accent-text">anos de<br>puro amor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos" class="services">
+  <div class="section-header">
+    <div class="section-label reveal">O que oferecemos</div>
+    <h2 class="section-title reveal reveal-delay-1">Serviços que fazem a diferença</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">✂️</span>
+      <div class="service-name">Tosa & Banho</div>
+      <p class="service-desc">Tosa artística, banho relaxante com produtos premium e secagem profissional. Seu pet sai impecável e perfumado.</p>
+      <span class="service-price">A partir de R$ 60</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">🏥</span>
+      <div class="service-name">Clínica Veterinária</div>
+      <p class="service-desc">Consultas, exames, cirurgias e emergências com equipe especializada. Cuidados médicos completos e humanizados.</p>
+      <span class="service-price">A partir de R$ 120</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">🏡</span>
+      <div class="service-name">Hotel Pet</div>
+      <p class="service-desc">Hospedagem em ambiente aconchegante com monitoramento 24h, brincadeiras e muito carinho para seu bichinho.</p>
+      <span class="service-price">A partir de R$ 80/dia</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">🎓</span>
+      <div class="service-name">Adestramento</div>
+      <p class="service-desc">Treinamento positivo e eficaz com adestrador certificado. Obediência básica, socialização e correção comportamental.</p>
+      <span class="service-price">A partir de R$ 150</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">🥗</span>
+      <div class="service-name">Nutrição Animal</div>
+      <p class="service-desc">Consultoria nutricional personalizada e loja completa com as melhores rações, petiscos e suplementos do mercado.</p>
+      <span class="service-price">Consulta grátis</span>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-icon">💉</span>
+      <div class="service-name">Vacinação & Exames</div>
+      <p class="service-desc">Vacinas atualizadas, exames laboratoriais, vermifugação e todo o acompanhamento preventivo que seu pet merece.</p>
+      <span class="service-price">A partir de R$ 45</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM PHOTOS -->
+<section id="equipe" class="team">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="section-label reveal" style="color:var(--amber)">Nossa equipe</div>
+      <h2 class="section-title reveal reveal-delay-1" style="color:var(--forest)">Profissionais apaixonados<br>pelo que fazem</h2>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card large">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80" alt="Veterinária principal">
+        <div class="team-overlay">
+          <div class="team-name">Dra. Carolina Silva</div>
+          <div class="team-role">Médica Veterinária Chefe</div>
+        </div>
+      </div>
+      <div class="team-card medium">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt="Tosadora">
+        <div class="team-overlay">
+          <div class="team-name">Ana Beatriz</div>
+          <div class="team-role">Tosadora Artística</div>
+        </div>
+      </div>
+      <div class="team-card medium">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Adestradora">
+        <div class="team-overlay">
+          <div class="team-name">Rafael Costa</div>
+          <div class="team-role">Adestrador Certificado</div>
+        </div>
+      </div>
+      <div class="team-card medium">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&q=80" alt="Recepcionista">
+        <div class="team-overlay">
+          <div class="team-name">Mariana Lopes</div>
+          <div class="team-role">Gerente & Atendimento</div>
+        </div>
+      </div>
+      <div class="team-card medium">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80" alt="Auxiliar veterinário">
+        <div class="team-overlay">
+          <div class="team-name">Lucas Mendes</div>
+          <div class="team-role">Auxiliar Veterinário</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANIMALS / PETS GALLERY -->
+<section id="animais" class="animals">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="section-label reveal" style="color:var(--amber)">Para adoção</div>
+      <h2 class="section-title reveal reveal-delay-1" style="color:var(--forest)">Encontre seu novo<br>melhor amigo</h2>
+    </div>
+    <div class="animals-grid">
+      <div class="animal-card reveal">
+        <div class="animal-img">
+          <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=500&q=80" alt="Cão para adoção">
+          <div class="animal-badge">DISPONÍVEL</div>
+        </div>
+        <div class="animal-info">
+          <div class="animal-name">Thor</div>
+          <div class="animal-breed">Golden Retriever · 2 anos</div>
+          <div class="animal-meta">
+            <span class="animal-tag">🐾 Brincalhão</span>
+            <span class="animal-tag">❤️ Vacinado</span>
+          </div>
+          <a href="#contato" class="animal-cta">Quero adotar</a>
+        </div>
+      </div>
+      <div class="animal-card reveal reveal-delay-1">
+        <div class="animal-img">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&q=80" alt="Gato para adoção">
+          <div class="animal-badge">DISPONÍVEL</div>
+        </div>
+        <div class="animal-info">
+          <div class="animal-name">Luna</div>
+          <div class="animal-breed">Gata Persa · 1 ano</div>
+          <div class="animal-meta">
+            <span class="animal-tag">😌 Calma</span>
+            <span class="animal-tag">❤️ Vacinada</span>
+          </div>
+          <a href="#contato" class="animal-cta">Quero adotar</a>
+        </div>
+      </div>
+      <div class="animal-card reveal reveal-delay-2">
+        <div class="animal-img">
+          <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&q=80" alt="Cachorro adoção">
+          <div class="animal-badge">DISPONÍVEL</div>
+        </div>
+        <div class="animal-info">
+          <div class="animal-name">Bob</div>
+          <div class="animal-breed">Labrador Mix · 8 meses</div>
+          <div class="animal-meta">
+            <span class="animal-tag">🎉 Filhote</span>
+            <span class="animal-tag">❤️ Vacinado</span>
+          </div>
+          <a href="#contato" class="animal-cta">Quero adotar</a>
+        </div>
+      </div>
+      <div class="animal-card reveal reveal-delay-3">
+        <div class="animal-img">
+          <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=500&q=80" alt="Gatinho adoção">
+          <div class="animal-badge">DISPONÍVEL</div>
+        </div>
+        <div class="animal-info">
+          <div class="animal-name">Mel</div>
+          <div class="animal-breed">Gato SRD · 3 anos</div>
+          <div class="animal-meta">
+            <span class="animal-tag">🤗 Dócil</span>
+            <span class="animal-tag">❤️ Vacinado</span>
+          </div>
+          <a href="#contato" class="animal-cta">Quero adotar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="section-label reveal">Depoimentos</div>
+      <h2 class="section-title reveal reveal-delay-1">O que nossos clientes dizem</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Levei minha cadela pela primeira vez e me apaixonei! A equipe é incrível, trata os animais com tanto carinho. Minha Luna saiu linda da tosa e ainda mandaram fotos durante o processo!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="">
+          </div>
+          <div>
+            <div class="testimonial-name">Fernanda Alves</div>
+            <div class="testimonial-pet">Tutora da Luna 🐕</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"O hotel pet é simplesmente o melhor! Meu gato ficou 10 dias enquanto viajei e voltou super feliz e bem cuidado. Recebi atualizações diárias com fotos e vídeos. Recomendo muito!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="">
+          </div>
+          <div>
+            <div class="testimonial-name">Carlos Eduardo</div>
+            <div class="testimonial-pet">Tutor do Simba 🐱</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"A Dra. Carolina é uma veterinária excepcional. Meu cachorro estava com problemas sérios e ela foi muito atenciosa e competente. Ambiente limpo, moderno e muito acolhedor. Nota 10!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="">
+          </div>
+          <div>
+            <div class="testimonial-name">Juliana Matos</div>
+            <div class="testimonial-pet">Tutora do Max 🐶</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contato" class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title reveal">Seu pet merece o <em>melhor</em></h2>
+    <p class="cta-text reveal reveal-delay-1">Agende hoje mesmo uma visita ou consulta. Estamos prontos para cuidar do seu companheiro peludo com todo o carinho e profissionalismo que ele merece.</p>
+    <div class="cta-buttons reveal reveal-delay-2">
+      <a href="https://wa.me/5521999999999" class="btn-primary" target="_blank">💬 Falar no WhatsApp</a>
+      <a href="tel:+5521999999999" class="btn-forest">📞 (21) 99999-9999</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <div class="footer-logo-icon">🐾</div>
+        <span class="footer-logo-text">PataAmor</span>
+      </a>
+      <p class="footer-desc">Cuidamos do seu melhor amigo com amor, dedicação e profissionalismo há mais de 15 anos. Porque eles merecem o melhor.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">▶️</a>
+        <a href="#" class="social-btn">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul class="footer-links">
+        <li><a href="#">Banho & Tosa</a></li>
+        <li><a href="#">Veterinária</a></li>
+        <li><a href="#">Hotel Pet</a></li>
+        <li><a href="#">Adestramento</a></li>
+        <li><a href="#">Vacinação</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul class="footer-links">
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Nossa equipe</a></li>
+        <li><a href="#">Adoção</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Trabalhe conosco</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul class="footer-links">
+        <li><a href="#">📍 Rua das Flores, 123</a></li>
+        <li><a href="#">📍 Rio de Janeiro - RJ</a></li>
+        <li><a href="#">📞 (21) 99999-9999</a></li>
+        <li><a href="#">✉️ oi@pataamor.com.br</a></li>
+        <li><a href="#">🕐 Seg-Sáb 8h-20h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 <span class="footer-bottom-logo">PataAmor Pet Shop</span> — Todos os direitos reservados.</span>
+    <span>Feito com ❤️ para os pets do Brasil</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.transform = `translate(${mouseX - 6}px, ${mouseY - 6}px)`;
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX - 18) * 0.12;
+  ringY += (mouseY - ringY - 18) * 0.12;
+  cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .service-card, .animal-card, .team-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform += ' scale(1.5)';
+    cursorRing.style.transform += ' scale(1.5)';
+    cursorRing.style.opacity = '1';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursorRing.style.opacity = '0.5';
+  });
+});
+
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// REVEAL ON SCROLL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// FLOATING PAWS
+const pawsContainer = document.getElementById('paws');
+const pawEmojis = ['🐾', '🐾', '🐾', '🐱', '🐶'];
+for (let i = 0; i < 18; i++) {
+  const paw = document.createElement('div');
+  paw.className = 'paw';
+  paw.textContent = pawEmojis[Math.floor(Math.random() * pawEmojis.length)];
+  paw.style.left = Math.random() * 100 + 'vw';
+  paw.style.animationDuration = (15 + Math.random() * 20) + 's';
+  paw.style.animationDelay = (Math.random() * 20) + 's';
+  paw.style.fontSize = (14 + Math.random() * 16) + 'px';
+  pawsContainer.appendChild(paw);
+}
+
+// STATS COUNTER ANIMATION
+function animateCounter(el, target) {
+  let start = 0;
+  const duration = 2000;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    const display = target % 1 !== 0 ? start.toFixed(1) : Math.floor(start);
+    el.textContent = display + (el.dataset.suffix || '');
+  }, 16);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const nums = entry.target.querySelectorAll('.stat-number');
+      nums[0].dataset.suffix = 'k+'; animateCounter(nums[0], 12);
+      nums[1].dataset.suffix = ''; nums[1].textContent = '4.9';
+      nums[2].dataset.suffix = ''; animateCounter(nums[2], 18);
+      nums[3].dataset.suffix = '+'; animateCounter(nums[3], 15);
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+const statsBar = document.querySelector('.stats-bar');
+if (statsBar) statsObserver.observe(statsBar);
+
+// PARALLAX ON HERO
+document.addEventListener('mousemove', (e) => {
+  const heroVisual = document.querySelector('.hero-visual');
+  if (!heroVisual) return;
+  const x = (e.clientX / window.innerWidth - 0.5) * 15;
+  const y = (e.clientY / window.innerHeight - 0.5) * 10;
+  heroVisual.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>
+</body>
+</html>
